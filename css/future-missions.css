@@ -1,0 +1,399 @@
+/**
+ * NAVGAL Future Missions / Long-Term Vision Styles
+ * Deep Space Cinematic Visual, Vision Pillars & Conceptual Development Path
+ */
+
+.section-future-missions {
+  position: relative;
+  min-height: 110vh;
+  padding: clamp(5.5rem, 10vw, 8.5rem) 0;
+  border-top: 1px solid var(--border-subtle);
+  background: transparent;
+  overflow: hidden;
+}
+
+/* Deep Space Planetary Ambient Glow */
+.future-backdrop-glow {
+  position: absolute;
+  top: 15%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70vw;
+  height: 70vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.03) 0%, rgba(30, 58, 138, 0.015) 50%, transparent 70%);
+  filter: blur(110px);
+  pointer-events: none;
+}
+
+/* Header Architecture */
+.future-header {
+  max-width: 860px;
+  margin-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.future-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--accent-primary);
+}
+
+.future-kicker .brand-dot {
+  width: 5px;
+  height: 5px;
+}
+
+.future-headline {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+  margin-bottom: var(--space-md);
+  text-wrap: balance;
+}
+
+.future-intro {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: var(--leading-relaxed);
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+/* ==========================================================================
+   Primary Cinematic Visual Frame (Asymmetrical Deep Space Composition)
+   ========================================================================== */
+
+.future-visual-frame {
+  position: relative;
+  width: 100%;
+  min-height: 380px;
+  aspect-ratio: 21 / 9;
+  background: var(--bg-glass-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  margin-bottom: clamp(3.5rem, 7vw, 5.5rem);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 767px) {
+  .future-visual-frame {
+    aspect-ratio: 16 / 10;
+    min-height: 280px;
+  }
+}
+
+.future-svg-canvas {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+/* Distant Horizon Atmospheric Glow */
+.distant-horizon-glow {
+  filter: drop-shadow(0 0 24px rgba(56, 189, 248, 0.45));
+}
+
+/* Slow Trajectory Extension & Pulse */
+.interplanetary-vector-trace {
+  animation: trajectoryPulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes trajectoryPulse {
+  0% { opacity: 0.5; stroke-dashoffset: 0; }
+  100% { opacity: 0.9; stroke-dashoffset: -20; }
+}
+
+/* ==========================================================================
+   Future Vision Pillars (4 Columns)
+   ========================================================================== */
+
+.future-pillars-section {
+  margin-bottom: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.future-pillars-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-lg);
+  padding-bottom: var(--space-xs);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.future-pillars-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-xs);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.vision-status-tag {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.future-pillars-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+@media (min-width: 640px) {
+  .future-pillars-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .future-pillars-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.vision-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  padding: var(--space-lg) var(--space-md);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 290px;
+  transition: 
+    border-color var(--duration-normal) var(--ease-standard),
+    background-color var(--duration-normal) var(--ease-standard),
+    transform var(--duration-normal) var(--ease-cinematic),
+    box-shadow var(--duration-normal) var(--ease-standard);
+  position: relative;
+  overflow: hidden;
+}
+
+.vision-card:hover {
+  border-color: var(--border-accent);
+  background-color: var(--bg-surface-elevated);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+}
+
+.vision-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+}
+
+.vision-card-index {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--accent-primary);
+  letter-spacing: var(--tracking-wider);
+}
+
+.vision-card-badge {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0.15rem 0.45rem;
+  border-radius: var(--radius-xs);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+}
+
+.vision-card-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: var(--space-xs);
+  line-height: 1.25;
+}
+
+.vision-card-desc {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--text-secondary);
+}
+
+.vision-card-footer {
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.vision-card-tag {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--text-muted);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Conceptual Development Path / Timeline Architecture
+   ========================================================================== */
+
+.development-path-container {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  padding: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.dev-path-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  margin-bottom: var(--space-xl);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 768px) {
+  .dev-path-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.dev-path-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.dev-path-subtitle {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--text-muted);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+}
+
+.dev-path-timeline {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .dev-path-timeline {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-md);
+  }
+
+  .dev-path-timeline::before {
+    content: '';
+    position: absolute;
+    top: 14px;
+    left: 20px;
+    right: 20px;
+    height: 1px;
+    background: var(--border-medium);
+    z-index: 1;
+  }
+}
+
+.timeline-step {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-node {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-sm);
+}
+
+.timeline-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bg-deep);
+  border: 2px solid var(--accent-primary);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.4);
+}
+
+.timeline-dot.is-future {
+  border-color: var(--text-muted);
+  box-shadow: none;
+}
+
+.timeline-step-index {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--accent-primary);
+  letter-spacing: var(--tracking-wider);
+}
+
+.timeline-step-index.is-future {
+  color: var(--text-muted);
+}
+
+.timeline-step-title {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: var(--space-2xs);
+}
+
+.timeline-step-desc {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+  color: var(--text-muted);
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .interplanetary-vector-trace {
+    animation: none !important;
+  }
+  .vision-card {
+    transition: none !important;
+  }
+}

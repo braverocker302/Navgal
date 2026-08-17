@@ -1,0 +1,228 @@
+/**
+ * NAVGAL Footer Styles
+ * Deep Space Horizon Fade, Directory Architecture & Live Site UTC Telemetry
+ */
+
+.main-footer {
+  position: relative;
+  background-color: #030508;
+  border-top: 1px solid var(--border-subtle);
+  padding: clamp(4.5rem, 8vw, 7rem) 0 clamp(2rem, 4vw, 3rem);
+  overflow: hidden;
+}
+
+/* Deep Space Planetary Horizon Subtle Glow */
+.footer-backdrop-horizon {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 240px;
+  background: radial-gradient(ellipse 60% 80px at 50% 0%, rgba(56, 189, 248, 0.04) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Upper Brand Identity Area */
+.footer-identity-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  margin-bottom: clamp(3rem, 6vw, 4.5rem);
+  padding-bottom: var(--space-xl);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+@media (min-width: 1024px) {
+  .footer-identity-row {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.footer-brand-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--text-primary);
+  text-decoration: none;
+  line-height: 1;
+}
+
+.footer-brand-title .brand-dot {
+  width: 8px;
+  height: 8px;
+}
+
+.footer-statement {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  max-width: 480px;
+  line-height: var(--leading-relaxed);
+}
+
+/* ==========================================================================
+   Multi-Column Directory Architecture
+   ========================================================================== */
+
+.footer-directory-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+  margin-bottom: clamp(3.5rem, 6vw, 5rem);
+}
+
+@media (min-width: 640px) {
+  .footer-directory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .footer-directory-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.footer-directory-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.directory-heading {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-2xs);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.directory-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.directory-link {
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wide);
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--duration-fast) ease, transform var(--duration-fast) ease;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.directory-link:hover {
+  color: var(--text-primary);
+  transform: translateX(3px);
+}
+
+/* ==========================================================================
+   Live Telemetry & Status Bar
+   ========================================================================== */
+
+.footer-telemetry-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-md) var(--space-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  margin-bottom: var(--space-xl);
+}
+
+@media (min-width: 768px) {
+  .footer-telemetry-bar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.footer-status-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.footer-status-indicator .status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.6);
+}
+
+.footer-clock-display {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--accent-primary);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Copyright & Legal Row
+   ========================================================================== */
+
+.footer-bottom-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--border-subtle);
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--text-muted);
+}
+
+@media (min-width: 768px) {
+  .footer-bottom-row {
+    flex-direction: row;
+  }
+}
+
+.footer-legal-notice {
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+}
+
+.footer-legal-tags {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .directory-link {
+    transition: none !important;
+  }
+}

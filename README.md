@@ -88,7 +88,7 @@ The website is engineered with a **dark aerospace aesthetic** (Deep Space Black 
 ### Installation
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/navgal-website.git
+git clone https://github.com/braverocker302/Navgal.git
 
 # Navigate to directory
 cd navgal-website
