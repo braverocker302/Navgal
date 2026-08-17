@@ -1,0 +1,424 @@
+/**
+ * NAVGAL Contact / Connect Section Styles
+ * Technical Form Design, Inline Validation & Two-Column Aerospace Layout
+ */
+
+.section-contact {
+  position: relative;
+  min-height: 95vh;
+  padding: clamp(5.5rem, 10vw, 8.5rem) 0;
+  border-top: 1px solid var(--border-subtle);
+  background: transparent;
+  overflow: hidden;
+}
+
+/* Subtle Atmospheric Background Glow */
+.contact-backdrop-glow {
+  position: absolute;
+  bottom: 10%;
+  left: 15%;
+  width: 50vw;
+  height: 50vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.025) 0%, transparent 60%);
+  filter: blur(110px);
+  pointer-events: none;
+}
+
+/* 2-Column Responsive Layout */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .contact-grid {
+    grid-template-columns: 0.9fr 1.1fr;
+  }
+}
+
+/* ==========================================================================
+   Left Column: Information & Ground-to-Telemetry Signal Link
+   ========================================================================== */
+
+.contact-info-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  color: var(--accent-primary);
+}
+
+.contact-kicker .brand-dot {
+  width: 5px;
+  height: 5px;
+}
+
+.contact-headline {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.8vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: var(--tracking-tight);
+  color: var(--text-primary);
+  margin-bottom: var(--space-md);
+  text-wrap: balance;
+}
+
+.contact-intro {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  line-height: var(--leading-relaxed);
+  color: var(--text-secondary);
+  margin-bottom: var(--space-xl);
+  text-wrap: pretty;
+}
+
+/* Channel Information Box */
+.contact-channels-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  margin-bottom: var(--space-xl);
+}
+
+.channel-entry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+}
+
+.channel-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--text-muted);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+}
+
+.channel-value {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+}
+
+.channel-value a {
+  color: var(--accent-primary);
+  text-decoration: none;
+  transition: color var(--duration-fast) ease;
+}
+
+.channel-value a:hover {
+  text-decoration: underline;
+}
+
+/* Ground-to-Telemetry Vector Schematic */
+.signal-link-frame {
+  position: relative;
+  width: 100%;
+  padding: var(--space-md);
+  background: rgba(8, 11, 17, 0.5);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+
+.signal-link-svg {
+  width: 100%;
+  height: 60px;
+}
+
+.signal-pulse-trace {
+  stroke-dasharray: 8 6;
+  animation: signalDrift 15s linear infinite;
+}
+
+@keyframes signalDrift {
+  from { stroke-dashoffset: 200; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* ==========================================================================
+   Right Column: Contact Form Architecture
+   ========================================================================== */
+
+.contact-form-container {
+  background: var(--bg-glass-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  box-shadow: var(--shadow-lg);
+  position: relative;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Form Group Architecture */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  position: relative;
+}
+
+.form-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.form-label .optional-indicator {
+  font-size: var(--text-2xs);
+  color: var(--text-muted);
+  text-transform: lowercase;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  background: rgba(5, 7, 11, 0.7);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  padding: 0.75rem 1rem;
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+  outline: none;
+  transition: 
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: var(--leading-relaxed);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  border-color: var(--accent-primary);
+  background: rgba(8, 14, 24, 0.85);
+  box-shadow: 0 0 0 1px var(--accent-primary), 0 0 12px rgba(56, 189, 248, 0.15);
+}
+
+/* Error States */
+.form-group.has-error .form-input,
+.form-group.has-error .form-textarea {
+  border-color: #F87171;
+  background: rgba(248, 113, 113, 0.05);
+}
+
+.field-error-msg {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: #F87171;
+  letter-spacing: var(--tracking-wide);
+  display: none;
+  margin-top: 0.15rem;
+}
+
+.form-group.has-error .field-error-msg {
+  display: block;
+}
+
+/* Inquiry Category Radio Pill Group */
+.inquiry-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-2xs);
+}
+
+.inquiry-pill-option {
+  position: relative;
+}
+
+.inquiry-pill-option input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.inquiry-pill-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  user-select: none;
+  transition: 
+    color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    background-color var(--duration-fast) ease;
+}
+
+.inquiry-pill-option input[type="radio"]:checked + .inquiry-pill-label {
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  background: rgba(56, 189, 248, 0.08);
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.2);
+}
+
+.inquiry-pill-option input[type="radio"]:focus-visible + .inquiry-pill-label {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Submit Action Button */
+.form-submit-row {
+  margin-top: var(--space-xs);
+}
+
+.btn-send-inquiry {
+  width: 100%;
+  padding: 0.85rem 1.5rem;
+  background: var(--accent-primary);
+  color: #030712;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  border: 1px solid var(--accent-primary);
+  border-radius: var(--radius-xs);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  transition: 
+    background-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease,
+    transform var(--duration-fast) ease;
+}
+
+.btn-send-inquiry:hover {
+  background: #7dd3fc;
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-send-inquiry:active {
+  transform: translateY(0);
+}
+
+.btn-send-inquiry:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-send-inquiry svg {
+  width: 15px;
+  height: 15px;
+  transition: transform var(--duration-fast) ease;
+}
+
+.btn-send-inquiry:hover svg {
+  transform: translateX(3px);
+}
+
+/* Development State Feedback Banner */
+.form-dev-status-notice {
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+  background: rgba(14, 18, 26, 0.95);
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius-xs);
+  display: none;
+}
+
+.form-dev-status-notice.is-visible {
+  display: block;
+  animation: fadeInNotice 0.3s ease forwards;
+}
+
+@keyframes fadeInNotice {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.dev-notice-header {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  margin-bottom: var(--space-2xs);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.dev-notice-text {
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Privacy Microcopy */
+.privacy-microcopy {
+  margin-top: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: var(--leading-normal);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .signal-pulse-trace {
+    animation: none !important;
+  }
+  .btn-send-inquiry,
+  .form-input,
+  .form-textarea {
+    transition: none !important;
+  }
+}
