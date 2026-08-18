@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import LogoReveal from "@/components/sections/LogoReveal";
+import RevealOfNavgalSection from "@/components/sections/RevealOfNavgalSection";
 import Hero from "@/components/sections/Hero";
 import MissionVision from "@/components/sections/MissionVision";
 import About from "@/components/sections/About";
@@ -20,6 +21,10 @@ import Gallery from "@/components/sections/Gallery";
 import Partners from "@/components/sections/Partners";
 import Careers from "@/components/sections/Careers";
 import Contact from "@/components/sections/Contact";
+import {
+  CinematicMediaSection,
+  CINEMATIC_SPACE_SECTIONS,
+} from "@/components/sections/CinematicMedia";
 import { INITIAL_CMS_SEED } from "@/lib/cms/initialSeed";
 import {
   normalizeSiteSettings,
@@ -158,46 +163,99 @@ export default function Home() {
 
   return (
     <>
-      {/* Logo Reveal video on every refresh */}
+      {/* ── INTRO: Logo Reveal Video with Skip Intro Button ── */}
       {phase === "reveal" && (
         <LogoReveal
           onComplete={handleRevealComplete}
-          videoUrl={cmsData.hero.logo_reveal_video_url}
+          videoUrl="/assets/branding/Logo Video.mp4"
         />
       )}
 
-      {/* Main Website with smooth crossfade */}
+      {/* ── MAIN FULL-SCREEN SPACEX-STYLE AEROSPACE EXPERIENCE ── */}
       <div
-        className={`transition-opacity duration-1000 ${
+        className={`w-full min-h-screen bg-[#05070B] text-[#F2F5F7] overflow-x-hidden selection:bg-[#D6A84F]/30 selection:text-[#F2F5F7] transition-opacity duration-1000 ${
           phase === "main" ? "opacity-100" : "opacity-0"
         }`}
       >
         {/* 3D Atmospheric Canvas */}
         <SceneProvider />
 
-        {/* Navigation */}
+        {/* Global Navigation Bar */}
         <Navbar />
 
-        {/* Content Journey */}
-        <main className="content-overlay">
+        {/* Full-Screen Edge-to-Edge Alternating Video / Photo Aerospace Journey */}
+        <main className="content-overlay w-full">
+          {/* SECTION 1: [VIDEO] Full-Screen 1m 49s Reveal of Navgal */}
+          <RevealOfNavgalSection videoUrl="/assets/branding/Reveal of Navgal.mp4" />
+
+          {/* SECTION 2: [HERO] Explore Navgal + Rocket + Live Telemetry */}
           <Hero content={cmsData.hero} />
+
+          {/* SECTION 3: [PHOTO] Earth from Orbit — Mission & Vision */}
           <MissionVision content={cmsData.missions} />
-          <About content={cmsData.about} />
+
+          {/* SECTION 4: [PHOTO] Advanced Propulsion Combustion R&D Scene */}
+          <CinematicMediaSection item={CINEMATIC_SPACE_SECTIONS.propulsionPhoto} />
+
+          {/* SECTION 5: [ROCKET SHOWCASE] NAV Rocket Program (NAV-1, NAV-2, NAV-3) */}
           <NavProgram items={cmsData.nav_programs} />
+
+          {/* SECTION 6: [PHOTO] Dual-Fuel Propulsion Research Scene */}
+          <CinematicMediaSection item={CINEMATIC_SPACE_SECTIONS.dualFuelPhoto} />
+
+          {/* SECTION 7: [VIDEO] Simulation & CFD Testing Scene */}
+          <CinematicMediaSection item={CINEMATIC_SPACE_SECTIONS.rdVideo} />
+
+          {/* SECTION 8: [RESEARCH] Active Ground & Flight R&D Data */}
           <Research />
+
+          {/* SECTION 9: [PHOTO] Sustainable Orbital Infrastructure Scene */}
+          <CinematicMediaSection item={CINEMATIC_SPACE_SECTIONS.orbitalPhoto} />
+
+          {/* SECTION 10: [VIDEO] Toward Cleaner Orbits Space Debris Scene */}
+          <CinematicMediaSection item={CINEMATIC_SPACE_SECTIONS.debrisVideo} />
+
+          {/* SECTION 11: [ORBITAL] Orbital Sustainability & Dynamic Trajectory */}
           <OrbitalSustainability />
+
+          {/* SECTION 12: [MISSION CONTROL] Launch Countdown & Telemetry Simulation */}
           <MissionControl />
+
+          {/* SECTION 13: [PHOTO] Cultivating Aerospace Talent Scene */}
+          <CinematicMediaSection item={CINEMATIC_SPACE_SECTIONS.educationPhoto} />
+
+          {/* SECTION 14: [EDUCATION] Workshops, DIY Kits & Space Clubs */}
           <Education />
-          <Team members={cmsData.team_members} />
+
+          {/* SECTION 15: [VIDEO] Flight Hardware Fabrication Milestones Scene */}
+          <CinematicMediaSection item={CINEMATIC_SPACE_SECTIONS.projectsVideo} />
+
+          {/* SECTION 16: [PROJECTS] Active Hardware Prototypes & Milestones */}
           <Projects />
-          <News posts={cmsData.news_posts} />
+
+          {/* SECTION 17: [ABOUT] Strategic Vision & Company Narrative */}
+          <About content={cmsData.about} />
+
+          {/* SECTION 18: [TEAM] Real Navgal Team Portraits */}
+          <Team members={cmsData.team_members} />
+
+          {/* SECTION 19: [GALLERY] Fullscreen Interactive Video Player */}
           <Gallery items={cmsData.gallery_items} />
+
+          {/* SECTION 20: [NEWS] Press Releases & Updates */}
+          <News posts={cmsData.news_posts} />
+
+          {/* SECTION 21: [PARTNERS] Industry & Research Partners */}
           <Partners />
+
+          {/* SECTION 22: [CAREERS] Join Navgal Aerospace */}
           <Careers jobs={cmsData.careers} />
+
+          {/* SECTION 23: [CONTACT] Global Headquarters & Inquiries */}
           <Contact settings={cmsData.site_settings} />
         </main>
 
-        {/* Footer */}
+        {/* Global Footer */}
         <Footer settings={cmsData.site_settings} />
       </div>
     </>

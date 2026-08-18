@@ -78,7 +78,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
               <span
                 className={`w-2 h-2 rounded-full transition-all duration-500 ${
                   systemStates[i]
-                    ? "bg-aerospace-cyan shadow-[0_0_6px_rgba(93,225,255,0.5)]"
+                    ? "bg-aerospace-gold shadow-[0_0_6px_rgba(214,168,79,0.5)]"
                     : "bg-moon-gray/20"
                 }`}
               />
@@ -98,7 +98,7 @@ export default function LoadingScreen({ onComplete }: LoadingScreenProps) {
 
         {/* Ready state */}
         {ready && (
-          <p className="text-mono text-aerospace-cyan text-xs animate-fade-in tracking-widest">
+          <p className="text-mono text-aerospace-gold text-xs animate-fade-in tracking-widest font-semibold">
             READY
           </p>
         )}

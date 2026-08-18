@@ -3,6 +3,7 @@
 import { useState, useRef, useCallback } from "react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import Image from "next/image";
+import { Volume2, VolumeX, ArrowRight } from "lucide-react";
 
 interface LogoRevealProps {
   onComplete: () => void;
@@ -15,18 +16,26 @@ export default function LogoReveal({
 }: LogoRevealProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [fadeOut, setFadeOut] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
   const reducedMotion = useReducedMotion();
 
   const handleFinish = useCallback(() => {
     setFadeOut(true);
-    setTimeout(() => onComplete(), 700);
+    setTimeout(() => onComplete(), 600);
   }, [onComplete]);
+
+  const toggleAudio = () => {
+    if (videoRef.current) {
+      videoRef.current.muted = !isMuted;
+      setIsMuted(!isMuted);
+    }
+  };
 
   // Reduced motion fallback: show primary logo briefly
   if (reducedMotion) {
     return (
       <div
-        className={`fixed inset-0 z-[100] bg-deep-space flex items-center justify-center transition-opacity duration-500 ${
+        className={`fixed inset-0 z-[100] bg-[#05070B] flex items-center justify-center transition-opacity duration-500 ${
           fadeOut ? "opacity-0 pointer-events-none" : "opacity-100"
         }`}
       >
@@ -36,7 +45,7 @@ export default function LogoReveal({
           width={320}
           height={80}
           priority
-          className="animate-fade-in"
+          className="animate-fade-in object-contain"
           onLoad={() => {
             setTimeout(handleFinish, 1600);
           }}
@@ -47,14 +56,14 @@ export default function LogoReveal({
 
   return (
     <div
-      className={`fixed inset-0 z-[100] bg-deep-space flex items-center justify-center overflow-hidden transition-opacity duration-700 ${
+      className={`fixed inset-0 z-[100] bg-[#05070B] flex items-center justify-center overflow-hidden transition-opacity duration-700 w-full h-full ${
         fadeOut ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >
       <video
         ref={videoRef}
         src={videoUrl}
-        muted
+        muted={isMuted}
         autoPlay
         playsInline
         onEnded={handleFinish}
@@ -64,12 +73,22 @@ export default function LogoReveal({
         className="w-full h-full object-cover"
       />
 
-      {/* Skip button */}
+      {/* Top right Audio toggle */}
+      <button
+        onClick={toggleAudio}
+        className="absolute top-8 right-8 z-10 p-3 rounded-full bg-[#0B1220]/80 hover:bg-[#111A26] border border-[#F2F5F7]/15 text-[#D7E0E8] hover:text-[#D6A84F] backdrop-blur-md transition-all duration-300 cursor-pointer shadow-xl"
+        aria-label={isMuted ? "Unmute Audio" : "Mute Audio"}
+      >
+        {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4 text-[#D6A84F]" />}
+      </button>
+
+      {/* Bottom right Skip button */}
       <button
         onClick={handleFinish}
-        className="absolute bottom-8 right-8 z-10 text-mono text-[10px] text-platinum/70 hover:text-ice-white border border-lunar-white/20 hover:border-titanium px-4 py-2 rounded bg-space-navy/60 backdrop-blur-md transition-all duration-300 tracking-widest uppercase cursor-pointer"
+        className="absolute bottom-8 right-8 z-10 flex items-center gap-2 text-mono text-xs text-[#D7E0E8] hover:text-[#D6A84F] border border-[#F2F5F7]/20 hover:border-[#D6A84F]/50 px-5 py-2.5 rounded bg-[#0B1220]/85 backdrop-blur-md transition-all duration-300 tracking-widest uppercase cursor-pointer shadow-2xl group"
       >
-        Skip Intro &rarr;
+        <span>Skip Intro</span>
+        <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
       </button>
     </div>
   );

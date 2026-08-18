@@ -32,7 +32,7 @@ export default function About({ content = INITIAL_CMS_SEED.about }: AboutProps) 
           ease: "power2.out",
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: "top 85%",
+            start: "top 80%",
             toggleActions: "play none none none",
             once: true,
           },
@@ -44,55 +44,59 @@ export default function About({ content = INITIAL_CMS_SEED.about }: AboutProps) 
   }, [reducedMotion]);
 
   return (
-    <section ref={sectionRef} id="about" className="relative py-28 lg:py-40">
-      <div className="max-w-[1400px] mx-auto px-6">
+    <section
+      ref={sectionRef}
+      id="about"
+      className="relative min-h-screen min-h-[100svh] w-full flex items-center justify-center py-28 lg:py-40 bg-[#05070B] border-t border-[#F2F5F7]/10"
+    >
+      <div className="max-w-[1400px] mx-auto px-6 w-full">
         {/* Section header */}
         <div className="about-reveal mb-16">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-8 h-px bg-titanium" />
-            <span className="text-label text-platinum uppercase">
-              About Navgal
+            <div className="w-8 h-px bg-[#D6A84F]" />
+            <span className="text-label text-[#D6A84F] uppercase tracking-widest text-xs font-semibold">
+              ABOUT NAVGAL AEROSPACE
             </span>
           </div>
-          <h2 className="heading-section max-w-3xl text-lunar-white">
+          <h2 className="heading-section max-w-4xl text-[#F2F5F7] tracking-tight">
             {content.title}
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-14 items-start">
           {/* Main narrative */}
-          <div className="lg:col-span-2 space-y-6 about-reveal">
-            <p className="text-body-lg text-moon-gray leading-relaxed">
+          <div className="lg:col-span-2 space-y-6 about-reveal text-sm lg:text-base">
+            <p className="text-body-lg text-[#D7E0E8] leading-relaxed">
               {content.description}
             </p>
-            <p className="text-body-lg text-moon-gray leading-relaxed">
+            <p className="text-body-lg text-[#9AA6B2] leading-relaxed">
               {content.philosophy}
             </p>
-            <p className="text-body-lg text-moon-gray leading-relaxed">
+            <p className="text-body-lg text-[#9AA6B2] leading-relaxed">
               {content.why_navgal}
             </p>
-            <p className="text-body-lg text-moon-gray leading-relaxed">
-              {content.long_term_direction}
+            <p className="text-body-lg text-[#D7E0E8]/90 leading-relaxed font-mono text-xs lg:text-sm pt-2 text-[#D6A84F]">
+              // {content.long_term_direction}
             </p>
           </div>
 
           {/* Stats / Key points */}
           <div className="space-y-4 about-reveal">
-            <div className="glass-card p-5 border border-lunar-white/10 hover:border-titanium/40 transition-all duration-300">
-              <span className="text-mono text-moon-gray/60 text-[10px] uppercase tracking-wider">Focus</span>
-              <p className="font-heading font-semibold mt-1 text-ice-white text-base">Advanced Propulsion</p>
+            <div className="glass-card p-6 border border-[#F2F5F7]/10 hover:border-[#D6A84F]/40 transition-all duration-300 bg-[#0B1220]/80 backdrop-blur-md shadow-xl">
+              <span className="text-mono text-[#9AA6B2]/60 text-[10px] uppercase tracking-wider font-semibold">PRIMARY FOCUS</span>
+              <p className="font-heading font-semibold mt-1.5 text-[#F2F5F7] text-base tracking-wide">Advanced Propulsion</p>
             </div>
-            <div className="glass-card p-5 border border-lunar-white/10 hover:border-titanium/40 transition-all duration-300">
-              <span className="text-mono text-moon-gray/60 text-[10px] uppercase tracking-wider">Program</span>
-              <p className="font-heading font-semibold mt-1 text-ice-white text-base">NAV Rocket Series</p>
+            <div className="glass-card p-6 border border-[#F2F5F7]/10 hover:border-[#D6A84F]/40 transition-all duration-300 bg-[#0B1220]/80 backdrop-blur-md shadow-xl">
+              <span className="text-mono text-[#9AA6B2]/60 text-[10px] uppercase tracking-wider font-semibold">FLAGSHIP PROGRAM</span>
+              <p className="font-heading font-semibold mt-1.5 text-[#F2F5F7] text-base tracking-wide">NAV Rocket Series</p>
             </div>
-            <div className="glass-card p-5 border border-lunar-white/10 hover:border-titanium/40 transition-all duration-300">
-              <span className="text-mono text-moon-gray/60 text-[10px] uppercase tracking-wider">Innovation</span>
-              <p className="font-heading font-semibold mt-1 text-ice-white text-base">Dual-Fuel Systems</p>
+            <div className="glass-card p-6 border border-[#F2F5F7]/10 hover:border-[#D6A84F]/40 transition-all duration-300 bg-[#0B1220]/80 backdrop-blur-md shadow-xl">
+              <span className="text-mono text-[#9AA6B2]/60 text-[10px] uppercase tracking-wider font-semibold">KEY INNOVATION</span>
+              <p className="font-heading font-semibold mt-1.5 text-[#F2F5F7] text-base tracking-wide">Dual-Fuel Architectures</p>
             </div>
-            <div className="glass-card p-5 border border-lunar-white/10 hover:border-titanium/40 transition-all duration-300">
-              <span className="text-mono text-moon-gray/60 text-[10px] uppercase tracking-wider">Long-Term</span>
-              <p className="font-heading font-semibold mt-1 text-[#D85C32] text-base">Orbital Sustainability</p>
+            <div className="glass-card p-6 border border-[#F2F5F7]/10 hover:border-[#D85C32]/40 transition-all duration-300 bg-[#0B1220]/80 backdrop-blur-md shadow-xl">
+              <span className="text-mono text-[#D85C32]/80 text-[10px] uppercase tracking-wider font-semibold">LONG-TERM HORIZON</span>
+              <p className="font-heading font-semibold mt-1.5 text-[#D85C32] text-base tracking-wide">Orbital Sustainability</p>
             </div>
           </div>
         </div>

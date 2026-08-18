@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { HeroContent } from "@/types/cms";
 import { INITIAL_CMS_SEED } from "@/lib/cms/initialSeed";
+import { ArrowRight } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,6 +17,7 @@ interface HeroProps {
 
 export default function Hero({ content = INITIAL_CMS_SEED.hero }: HeroProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
@@ -25,81 +27,57 @@ export default function Hero({ content = INITIAL_CMS_SEED.hero }: HeroProps) {
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.play().catch(() => {});
+    }
+
     if (reducedMotion) return;
 
     const ctx = gsap.context(() => {
-      // ── Entrance timeline ──
-      const tl = gsap.timeline({ delay: 0.3 });
+      const tl = gsap.timeline({ delay: 0.2 });
 
       tl.fromTo(
         titleRef.current,
         { y: 30, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1, ease: "power3.out" }
+        { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" }
       )
         .fromTo(
           subtitleRef.current,
           { y: 20, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" },
-          "-=0.6"
+          { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" },
+          "-=0.5"
         )
         .fromTo(
           ctaRef.current,
           { y: 15, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.7, ease: "power3.out" },
+          { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" },
           "-=0.4"
         )
         .fromTo(
           rocketWrapperRef.current,
-          { y: 40, opacity: 0 },
-          { y: 0, opacity: 1, duration: 1.1, ease: "power3.out" },
-          "-=0.7"
+          { y: 35, opacity: 0 },
+          { y: 0, opacity: 1, duration: 1, ease: "power3.out" },
+          "-=0.6"
         )
         .fromTo(
           [telemetry1Ref.current, telemetry2Ref.current],
           { opacity: 0, scale: 0.9 },
-          { opacity: 1, scale: 1, duration: 0.5, stagger: 0.15, ease: "back.out(1.5)" },
+          { opacity: 1, scale: 1, duration: 0.4, stagger: 0.1, ease: "back.out(1.2)" },
           "-=0.3"
         );
 
-      // ── Scroll-driven rocket parallax ──
       if (rocketWrapperRef.current) {
         gsap.to(rocketWrapperRef.current, {
           scrollTrigger: {
             trigger: sectionRef.current,
             start: "top top",
             end: "bottom top",
-            scrub: 1.5,
+            scrub: 1.2,
           },
           y: -60,
           scale: 1.02,
-          rotation: -0.8,
+          rotation: -0.6,
           ease: "none",
-        });
-      }
-
-      // Telemetry badges drift with different parallax rates
-      if (telemetry1Ref.current) {
-        gsap.to(telemetry1Ref.current, {
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top top",
-            end: "bottom top",
-            scrub: 1,
-          },
-          y: -30,
-          opacity: 0.3,
-        });
-      }
-      if (telemetry2Ref.current) {
-        gsap.to(telemetry2Ref.current, {
-          scrollTrigger: {
-            trigger: sectionRef.current,
-            start: "top top",
-            end: "bottom top",
-            scrub: 1,
-          },
-          y: -45,
-          opacity: 0.3,
         });
       }
     }, sectionRef);
@@ -111,85 +89,96 @@ export default function Hero({ content = INITIAL_CMS_SEED.hero }: HeroProps) {
     <section
       ref={sectionRef}
       id="hero"
-      className="relative min-h-screen flex items-center overflow-hidden"
+      className="relative w-screen min-h-screen min-h-[100svh] flex items-center overflow-hidden bg-[#05070B] border-b border-[#F2F5F7]/10"
     >
-      <div className="relative z-10 max-w-[1400px] mx-auto px-6 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center min-h-screen py-28 lg:py-32">
-          {/* Text Side */}
-          <div className="space-y-8">
-            <div className="flex items-center gap-3">
-              <span className="status-dot status-active" />
-              <span className="text-mono text-platinum text-xs font-medium tracking-widest uppercase">
-                {content.eyebrow}
+      {/* ── Edge-to-Edge 100% Full-Screen Video Background ── */}
+      <div className="absolute inset-0 w-full h-full z-0 overflow-hidden pointer-events-none select-none">
+        <video
+          ref={videoRef}
+          src={content.video_url || "/assets/branding/Reveal of Navgal.mp4"}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          className="w-full h-full object-cover opacity-65 scale-100"
+        />
+        {/* Directional Gradients for Perfect SpaceX-Style Contrast */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#05070B]/90 via-[#05070B]/40 to-transparent z-10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#05070B] via-transparent to-[#05070B]/60 z-10" />
+      </div>
+
+      {/* ── Foreground Full-Width Aerospace Layout ── */}
+      <div className="relative z-20 max-w-[1400px] w-full mx-auto px-6 sm:px-10 lg:px-16 py-28 lg:py-36">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+          {/* Left: Bold SpaceX-Style Typography */}
+          <div className="lg:col-span-7 space-y-6 text-left">
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#0B1220]/85 border border-[#F2F5F7]/15 backdrop-blur-md">
+              <span className="w-2 h-2 rounded-full bg-[#D6A84F] animate-pulse" />
+              <span className="text-mono text-xs font-semibold text-[#D7E0E8] tracking-widest uppercase">
+                {content.eyebrow || "AEROSPACE ENGINEERING // PROPULSION SYSTEMS"}
               </span>
             </div>
 
-            <h1 ref={titleRef} className="heading-hero">
-              <span className="text-lunar-white">{content.title}</span>
+            <h1
+              ref={titleRef}
+              className="font-heading font-extrabold text-[clamp(2.5rem,5vw,4.8rem)] leading-[1.03] tracking-tight uppercase text-[#F2F5F7] drop-shadow-2xl"
+            >
+              {content.title || "Pioneering Next-Generation Orbital Architecture"}
             </h1>
 
             <p
               ref={subtitleRef}
-              className="text-body-lg text-moon-gray max-w-lg leading-relaxed"
+              className="text-body-lg text-[#D7E0E8] max-w-xl leading-relaxed text-sm sm:text-base font-sans drop-shadow-md"
             >
-              {content.description}
+              {content.description ||
+                "Pioneering advanced dual-fuel systems and onboard resource generation to drive cost-effective access to space and ensure orbital sustainability."}
             </p>
 
-            <div ref={ctaRef} className="flex flex-wrap gap-4 pt-2">
+            <div ref={ctaRef} className="flex flex-wrap items-center gap-4 pt-2">
               <a
-                href={content.primary_cta_url}
-                className="inline-flex items-center gap-2 px-8 py-3.5 bg-space-navy border border-lunar-white/20 text-ice-white font-heading font-medium text-sm tracking-wide rounded hover:bg-dark-slate hover:border-titanium transition-all duration-300 group shadow-lg shadow-black/30"
+                href={content.primary_cta_url || "#about"}
+                className="inline-flex items-center gap-3 px-8 py-4 bg-[#D6A84F] hover:bg-[#E6C46A] text-[#05070B] font-mono font-bold text-xs sm:text-sm tracking-wider uppercase rounded transition-all duration-300 shadow-2xl shadow-[#D6A84F]/30 group cursor-pointer"
               >
-                {content.primary_cta_text}
-                <svg
-                  className="w-4 h-4 text-titanium transition-transform duration-300 group-hover:translate-x-1"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M17 8l4 4m0 0l-4 4m4-4H3"
-                  />
-                </svg>
+                <span>{content.primary_cta_text || "Explore Navgal"}</span>
+                <ArrowRight className="w-4 h-4 text-[#05070B] transition-transform duration-300 group-hover:translate-x-1" />
               </a>
+
               <a
-                href={content.secondary_cta_url}
-                className="inline-flex items-center gap-2 px-8 py-3.5 border border-lunar-white/10 text-moon-gray font-heading font-medium text-sm tracking-wide rounded hover:border-lunar-white/30 hover:text-lunar-white transition-all duration-300"
+                href={content.secondary_cta_url || "#nav-program"}
+                className="inline-flex items-center gap-3 px-8 py-4 bg-[#0B1220]/90 border border-[#F2F5F7]/25 hover:border-[#D6A84F]/60 text-[#F2F5F7] hover:text-[#D6A84F] font-mono font-semibold text-xs sm:text-sm tracking-wider uppercase rounded transition-all duration-300 backdrop-blur-md"
               >
-                {content.secondary_cta_text}
+                {content.secondary_cta_text || "Explore the NAV Program"}
               </a>
             </div>
           </div>
 
-          {/* Rocket Visual Focus */}
-          <div className="relative flex items-center justify-center">
+          {/* Right: Transparent NAV-1 Rocket & Live Telemetry Focus */}
+          <div className="lg:col-span-5 relative flex items-center justify-center">
             <div
               ref={rocketWrapperRef}
-              className="relative w-full max-w-md mx-auto flex justify-center will-change-transform"
+              className="relative w-full max-w-[360px] lg:max-w-[420px] mx-auto flex justify-center will-change-transform"
             >
               <Image
                 src={content.image_url || "/assets/rockets/navgal-rocket-transparent.png"}
-                alt="Navgal Rocket Platform"
-                width={460}
-                height={880}
+                alt="Navgal NAV-1 Rocket"
+                width={440}
+                height={860}
                 priority
-                className="w-auto h-[58vh] lg:h-[70vh] max-h-[780px] object-contain drop-shadow-[0_10px_60px_rgba(0,0,0,0.6)]"
+                className="w-auto h-[50vh] lg:h-[68vh] max-h-[740px] object-contain drop-shadow-[0_25px_60px_rgba(0,0,0,0.95)]"
               />
 
               {/* Telemetry badge — top right */}
               <div
                 ref={telemetry1Ref}
-                className="absolute top-10 -right-2 lg:-right-8 z-20 will-change-transform"
+                className="absolute top-6 -right-2 lg:-right-6 z-20 will-change-transform"
               >
-                <div className="glass-card px-4 py-2.5 border border-lunar-white/12 shadow-xl shadow-black/40">
-                  <span className="text-mono text-ice-white text-[11px] font-semibold block">
+                <div className="glass-card px-4 py-2.5 border border-[#F2F5F7]/20 shadow-2xl shadow-black/80 bg-[#0B1220]/90 backdrop-blur-md">
+                  <span className="text-mono text-[#D7E0E8] text-[11px] font-semibold block">
                     NAV-01
                   </span>
-                  <span className="text-mono text-[#D6A84F] text-[10px] tracking-wider font-semibold">
-                    {content.telemetry_badge}
+                  <span className="text-mono text-[#D6A84F] text-[10px] tracking-wider font-bold">
+                    {content.telemetry_badge || "LAUNCHING SOON"}
                   </span>
                 </div>
               </div>
@@ -197,14 +186,14 @@ export default function Hero({ content = INITIAL_CMS_SEED.hero }: HeroProps) {
               {/* Telemetry badge — bottom left */}
               <div
                 ref={telemetry2Ref}
-                className="absolute bottom-24 -left-2 lg:-left-8 z-20 will-change-transform"
+                className="absolute bottom-16 -left-2 lg:-left-6 z-20 will-change-transform"
               >
-                <div className="glass-card px-4 py-2.5 border border-lunar-white/12 shadow-xl shadow-black/40">
-                  <span className="text-mono text-platinum text-[11px] font-semibold block">
-                    FLEET
+                <div className="glass-card px-4 py-2.5 border border-[#F2F5F7]/20 shadow-2xl shadow-black/80 bg-[#0B1220]/90 backdrop-blur-md">
+                  <span className="text-mono text-[#B8C1CC] text-[11px] font-semibold block">
+                    SYSTEM STATUS
                   </span>
-                  <span className="text-mono text-titanium text-[10px] tracking-wider">
-                    {content.telemetry_status}
+                  <span className="text-mono text-[#22c55e] text-[10px] tracking-wider font-bold">
+                    {content.telemetry_status || "NOMINAL // FLIGHT READY"}
                   </span>
                 </div>
               </div>
@@ -214,11 +203,11 @@ export default function Hero({ content = INITIAL_CMS_SEED.hero }: HeroProps) {
       </div>
 
       {/* Scroll indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2">
-        <span className="text-mono text-moon-gray/40 text-[9px] tracking-widest uppercase">
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 pointer-events-none">
+        <span className="text-mono text-[#9AA6B2]/60 text-[9px] tracking-widest uppercase">
           SCROLL
         </span>
-        <div className="w-px h-8 bg-gradient-to-b from-titanium/30 to-transparent" />
+        <div className="w-px h-6 bg-gradient-to-b from-[#D6A84F]/60 to-transparent" />
       </div>
     </section>
   );
