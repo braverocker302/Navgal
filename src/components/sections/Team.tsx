@@ -5,28 +5,16 @@ import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { TeamMemberItem } from "@/types/cms";
+import { INITIAL_CMS_SEED } from "@/lib/cms/initialSeed";
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface TeamMember {
-  name: string;
-  role: string;
-  photo?: string;
-  department: string;
+interface TeamProps {
+  members?: TeamMemberItem[];
 }
 
-const TEAM: TeamMember[] = [
-  { name: "Cheyon K Vijayakumar", role: "Founder & CEO", department: "Leadership" },
-  { name: "Aathil Ahamed A", role: "Co-Founder", photo: "/assets/team/Aathil.png", department: "Leadership" },
-  { name: "Maha Vidya Sri L", role: "Technical Lead", department: "Engineering" },
-  { name: "Deepa R", role: "Project Lead", department: "Engineering" },
-  { name: "Anisankar S", role: "Technical Team", department: "Engineering" },
-  { name: "Arisha Singhvi", role: "Technical Team", department: "Engineering" },
-  { name: "Kamalesh", role: "Marketing Team", department: "Growth" },
-  { name: "Dharun V", role: "Marketing Team", department: "Growth" },
-];
-
-export default function Team() {
+export default function Team({ members = INITIAL_CMS_SEED.team_members }: TeamProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
 
@@ -79,7 +67,7 @@ export default function Team() {
         <div className="team-header mb-16 text-center">
           <div className="inline-flex items-center gap-3 mb-4">
             <div className="w-8 h-px bg-titanium" />
-            <span className="text-label text-platinum">
+            <span className="text-label text-platinum uppercase">
               Leadership & Engineering
             </span>
             <div className="w-8 h-px bg-titanium" />
@@ -93,23 +81,23 @@ export default function Team() {
         </div>
 
         <div className="team-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-          {TEAM.map((member) => (
+          {members.map((member) => (
             <div
-              key={member.name}
-              className="team-card glass-card overflow-hidden border border-lunar-white/10 hover:border-titanium/40 transition-all duration-300 group flex flex-col"
+              key={member.id || member.name}
+              className="team-card glass-card overflow-hidden border border-lunar-white/10 hover:border-[#D6A84F]/40 transition-all duration-300 group flex flex-col"
             >
               {/* Photo or blank portrait */}
               <div className="aspect-[4/5] relative overflow-hidden bg-space-navy/80">
-                {member.photo ? (
+                {member.photo_url ? (
                   <Image
-                    src={member.photo}
+                    src={member.photo_url}
                     alt={member.name}
                     fill
                     className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                   />
                 ) : (
-                  /* Clean engineering blank portrait */
+                  /* Engineering blank portrait */
                   <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-dark-slate/90 to-space-navy/90 p-4">
                     <div className="w-20 h-20 rounded-full border border-lunar-white/10 bg-space-navy flex items-center justify-center mb-2 shadow-inner">
                       <svg
@@ -121,11 +109,10 @@ export default function Team() {
                       </svg>
                     </div>
                     <span className="text-mono text-[9px] text-moon-gray/50 tracking-wider">
-                      {member.department.toUpperCase()}
+                      {(member.department || "ENGINEERING").toUpperCase()}
                     </span>
                   </div>
                 )}
-                {/* Subtle gradient vignette */}
                 <div className="absolute inset-0 bg-gradient-to-t from-deep-space/90 via-transparent to-transparent pointer-events-none" />
               </div>
 
@@ -134,7 +121,7 @@ export default function Team() {
                 <h3 className="font-heading font-semibold text-sm text-lunar-white group-hover:text-ice-white transition-colors">
                   {member.name}
                 </h3>
-                <p className="text-mono text-platinum/80 text-[11px] mt-1 font-medium">
+                <p className="text-mono text-[#D6A84F] text-[11px] mt-1 font-medium">
                   {member.role}
                 </p>
               </div>

@@ -4,10 +4,16 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { AboutContent } from "@/types/cms";
+import { INITIAL_CMS_SEED } from "@/lib/cms/initialSeed";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function About() {
+interface AboutProps {
+  content?: AboutContent;
+}
+
+export default function About({ content = INITIAL_CMS_SEED.about }: AboutProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
 
@@ -44,14 +50,12 @@ export default function About() {
         <div className="about-reveal mb-16">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-8 h-px bg-titanium" />
-            <span className="text-label text-platinum">
+            <span className="text-label text-platinum uppercase">
               About Navgal
             </span>
           </div>
           <h2 className="heading-section max-w-3xl text-lunar-white">
-            Building the future of{" "}
-            <span className="text-ice-white font-semibold">space access</span> through
-            engineering excellence
+            {content.title}
           </h2>
         </div>
 
@@ -59,23 +63,16 @@ export default function About() {
           {/* Main narrative */}
           <div className="lg:col-span-2 space-y-6 about-reveal">
             <p className="text-body-lg text-moon-gray leading-relaxed">
-              Navgal Aerospace is an aerospace technology company focused on
-              advanced propulsion, rocket systems, orbital logistics, and
-              long-term orbital sustainability. We are developing breakthrough
-              propulsion technologies that will enable more cost-effective and
-              reliable access to space.
+              {content.description}
             </p>
             <p className="text-body-lg text-moon-gray leading-relaxed">
-              Our engineering philosophy is rooted in practical innovation. We
-              combine rigorous engineering methodology with forward-looking
-              research to solve real challenges in space access and orbital
-              operations.
+              {content.philosophy}
             </p>
             <p className="text-body-lg text-moon-gray leading-relaxed">
-              Looking ahead, Navgal is committed to orbital sustainability. Our
-              long-term direction includes developing technologies for
-              space-debris collection and removal, contributing to a cleaner and
-              more sustainable orbital environment.
+              {content.why_navgal}
+            </p>
+            <p className="text-body-lg text-moon-gray leading-relaxed">
+              {content.long_term_direction}
             </p>
           </div>
 
@@ -95,7 +92,7 @@ export default function About() {
             </div>
             <div className="glass-card p-5 border border-lunar-white/10 hover:border-titanium/40 transition-all duration-300">
               <span className="text-mono text-moon-gray/60 text-[10px] uppercase tracking-wider">Long-Term</span>
-              <p className="font-heading font-semibold mt-1 text-rocket-orange text-base">Orbital Sustainability</p>
+              <p className="font-heading font-semibold mt-1 text-[#D85C32] text-base">Orbital Sustainability</p>
             </div>
           </div>
         </div>

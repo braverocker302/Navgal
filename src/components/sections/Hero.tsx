@@ -5,10 +5,16 @@ import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { HeroContent } from "@/types/cms";
+import { INITIAL_CMS_SEED } from "@/lib/cms/initialSeed";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function Hero() {
+interface HeroProps {
+  content?: HeroContent;
+}
+
+export default function Hero({ content = INITIAL_CMS_SEED.hero }: HeroProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);
@@ -56,7 +62,6 @@ export default function Hero() {
         );
 
       // ── Scroll-driven rocket parallax ──
-      // Subtle upward drift + very slight rotation as user scrolls past hero
       if (rocketWrapperRef.current) {
         gsap.to(rocketWrapperRef.current, {
           scrollTrigger: {
@@ -114,34 +119,28 @@ export default function Hero() {
           <div className="space-y-8">
             <div className="flex items-center gap-3">
               <span className="status-dot status-active" />
-              <span className="text-mono text-platinum text-xs font-medium tracking-widest">
-                AEROSPACE ENGINEERING
+              <span className="text-mono text-platinum text-xs font-medium tracking-widest uppercase">
+                {content.eyebrow}
               </span>
             </div>
 
             <h1 ref={titleRef} className="heading-hero">
-              <span className="text-lunar-white">Pioneering</span>
-              <br />
-              <span className="text-ice-white font-semibold">Advanced</span>
-              <br />
-              <span className="text-lunar-white">Propulsion</span>
+              <span className="text-lunar-white">{content.title}</span>
             </h1>
 
             <p
               ref={subtitleRef}
               className="text-body-lg text-moon-gray max-w-lg leading-relaxed"
             >
-              Pioneering advanced dual-fuel systems and onboard resource
-              generation to drive cost-effective access to space and ensure
-              orbital sustainability.
+              {content.description}
             </p>
 
             <div ref={ctaRef} className="flex flex-wrap gap-4 pt-2">
               <a
-                href="#about"
+                href={content.primary_cta_url}
                 className="inline-flex items-center gap-2 px-8 py-3.5 bg-space-navy border border-lunar-white/20 text-ice-white font-heading font-medium text-sm tracking-wide rounded hover:bg-dark-slate hover:border-titanium transition-all duration-300 group shadow-lg shadow-black/30"
               >
-                Explore Navgal
+                {content.primary_cta_text}
                 <svg
                   className="w-4 h-4 text-titanium transition-transform duration-300 group-hover:translate-x-1"
                   fill="none"
@@ -157,23 +156,23 @@ export default function Hero() {
                 </svg>
               </a>
               <a
-                href="#nav-program"
+                href={content.secondary_cta_url}
                 className="inline-flex items-center gap-2 px-8 py-3.5 border border-lunar-white/10 text-moon-gray font-heading font-medium text-sm tracking-wide rounded hover:border-lunar-white/30 hover:text-lunar-white transition-all duration-300"
               >
-                NAV Program
+                {content.secondary_cta_text}
               </a>
             </div>
           </div>
 
-          {/* Rocket — Clean, Primary Visual Focus */}
+          {/* Rocket Visual Focus */}
           <div className="relative flex items-center justify-center">
             <div
               ref={rocketWrapperRef}
               className="relative w-full max-w-md mx-auto flex justify-center will-change-transform"
             >
               <Image
-                src="/assets/rockets/navgal-rocket-transparent.png"
-                alt="Navgal NAV-1 Rocket — Visual Representation"
+                src={content.image_url || "/assets/rockets/navgal-rocket-transparent.png"}
+                alt="Navgal Rocket Platform"
                 width={460}
                 height={880}
                 priority
@@ -189,8 +188,8 @@ export default function Hero() {
                   <span className="text-mono text-ice-white text-[11px] font-semibold block">
                     NAV-01
                   </span>
-                  <span className="text-mono text-green-400 text-[10px] tracking-wider">
-                    LAUNCHING SOON
+                  <span className="text-mono text-[#D6A84F] text-[10px] tracking-wider font-semibold">
+                    {content.telemetry_badge}
                   </span>
                 </div>
               </div>
@@ -202,10 +201,10 @@ export default function Hero() {
               >
                 <div className="glass-card px-4 py-2.5 border border-lunar-white/12 shadow-xl shadow-black/40">
                   <span className="text-mono text-platinum text-[11px] font-semibold block">
-                    STATUS
+                    FLEET
                   </span>
                   <span className="text-mono text-titanium text-[10px] tracking-wider">
-                    SOUNDING ROCKET
+                    {content.telemetry_status}
                   </span>
                 </div>
               </div>

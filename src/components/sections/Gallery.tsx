@@ -5,64 +5,16 @@ import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { GalleryItemData } from "@/types/cms";
+import { INITIAL_CMS_SEED } from "@/lib/cms/initialSeed";
 
 gsap.registerPlugin(ScrollTrigger);
 
-interface GalleryItem {
-  id: string;
-  type: "video" | "image";
-  title: string;
-  category: string;
-  src: string;
-  aspect?: string;
-  description: string;
+interface GalleryProps {
+  items?: GalleryItemData[];
 }
 
-const GALLERY_ITEMS: GalleryItem[] = [
-  {
-    id: "g-vid-1",
-    type: "video",
-    title: "Propulsion & Vehicle Ground Test",
-    category: "Testing",
-    src: "/assets/gallery/video-1.mp4",
-    description: "Subscale engine integration and ignition checkout operations.",
-  },
-  {
-    id: "g-img-1",
-    type: "image",
-    title: "NAV-01 Sounding Rocket",
-    category: "Vehicles",
-    src: "/assets/rockets/navgal-rocket-transparent.png",
-    aspect: "tall",
-    description: "Primary visual representation of the NAV-01 aerospace vehicle.",
-  },
-  {
-    id: "g-vid-2",
-    type: "video",
-    title: "Structural & Component Qualification",
-    category: "Testing",
-    src: "/assets/gallery/video-2.mp4",
-    description: "High-pressure mechanical verification and flight assembly alignment.",
-  },
-  {
-    id: "g-vid-3",
-    type: "video",
-    title: "Avionics & Telemetry Verification",
-    category: "Engineering",
-    src: "/assets/gallery/video-3.mp4",
-    description: "Onboard computer telemetry loop and sensor payload benchmarking.",
-  },
-  {
-    id: "g-img-2",
-    type: "image",
-    title: "Co-Founder Leadership",
-    category: "Team",
-    src: "/assets/team/Aathil.png",
-    description: "Aathil Ahamed A — Navgal Aerospace Co-Founder.",
-  },
-];
-
-export default function Gallery() {
+export default function Gallery({ items = INITIAL_CMS_SEED.gallery_items }: GalleryProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
@@ -91,11 +43,12 @@ export default function Gallery() {
     return () => ctx.revert();
   }, [reducedMotion]);
 
-  const categories = ["All", "Testing", "Vehicles", "Engineering", "Team"];
+  // Extract unique categories dynamically from CMS items
+  const categories = ["All", ...Array.from(new Set(items.map((i) => i.category)))];
 
   const filteredItems = selectedCategory === "All"
-    ? GALLERY_ITEMS
-    : GALLERY_ITEMS.filter((item) => item.category === selectedCategory);
+    ? items
+    : items.filter((item) => item.category === selectedCategory);
 
   return (
     <section ref={sectionRef} id="gallery" className="relative py-28 lg:py-40">
@@ -103,7 +56,7 @@ export default function Gallery() {
         <div className="gallery-content">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-8 h-px bg-titanium" />
-            <span className="text-label text-platinum">
+            <span className="text-label text-platinum uppercase">
               Media & Documentation
             </span>
           </div>
@@ -124,9 +77,9 @@ export default function Gallery() {
                 <button
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
-                  className={`text-mono text-[10px] px-3.5 py-1.5 rounded transition-all duration-300 ${
+                  className={`text-mono text-[10px] px-3.5 py-1.5 rounded transition-all duration-300 cursor-pointer ${
                     selectedCategory === cat
-                      ? "bg-dark-slate border border-lunar-white/30 text-ice-white font-medium shadow-md shadow-black/40"
+                      ? "bg-dark-slate border border-[#D6A84F]/50 text-[#D6A84F] font-semibold shadow-md shadow-black/40"
                       : "bg-space-navy/40 border border-lunar-white/10 text-moon-gray hover:border-lunar-white/20 hover:text-lunar-white"
                   }`}
                 >
@@ -138,10 +91,10 @@ export default function Gallery() {
 
           {/* Gallery Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredItems.map((item) => (
+            {filteredItems.map((item, idx) => (
               <div
-                key={item.id}
-                className="glass-card overflow-hidden border border-lunar-white/10 hover:border-titanium/40 transition-all duration-300 group flex flex-col justify-between"
+                key={item.id || `gallery-item-${idx}`}
+                className="glass-card overflow-hidden border border-lunar-white/10 hover:border-[#D6A84F]/40 transition-all duration-300 group flex flex-col justify-between"
               >
                 {/* Media Container */}
                 <div className="relative aspect-video bg-space-navy/80 overflow-hidden flex items-center justify-center">
@@ -189,7 +142,7 @@ export default function Gallery() {
                 <div className="p-5 border-t border-lunar-white/5 bg-dark-slate/30 flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex items-center justify-between mb-2">
-                      <span className="text-mono text-[9px] text-titanium/80 uppercase font-medium tracking-wider">
+                      <span className="text-mono text-[9px] text-[#D6A84F] uppercase font-medium tracking-wider">
                         {item.category}
                       </span>
                     </div>
@@ -204,7 +157,7 @@ export default function Gallery() {
                   {item.type === "video" && (
                     <button
                       onClick={() => setActiveVideoModal(item.src)}
-                      className="mt-4 text-mono text-[10px] text-ice-white/80 hover:text-ice-white flex items-center gap-1.5 transition-colors"
+                      className="mt-4 text-mono text-[10px] text-[#D6A84F] hover:underline flex items-center gap-1.5 transition-colors cursor-pointer"
                     >
                       <span>Watch Full Recording</span>
                       <span>&rarr;</span>
@@ -240,7 +193,7 @@ export default function Gallery() {
               </span>
               <button
                 onClick={() => setActiveVideoModal(null)}
-                className="text-mono text-xs text-moon-gray hover:text-lunar-white px-3 py-1 border border-lunar-white/20 rounded hover:border-titanium transition-colors"
+                className="text-mono text-xs text-moon-gray hover:text-lunar-white px-3 py-1 border border-lunar-white/20 rounded hover:border-titanium transition-colors cursor-pointer"
               >
                 Close &times;
               </button>

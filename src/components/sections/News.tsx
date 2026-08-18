@@ -4,31 +4,16 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { NewsPostItem } from "@/types/cms";
+import { INITIAL_CMS_SEED } from "@/lib/cms/initialSeed";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const NEWS_ITEMS = [
-  {
-    title: "NAV-01 Vehicle Assembly and Flight Readiness Milestones",
-    date: "2025",
-    category: "NAV Program",
-    excerpt: "The NAV-01 program achieves major integration benchmarks as ground telemetry and structural qualification progress toward upcoming launch operations.",
-  },
-  {
-    title: "Breakthrough Propulsion Architecture Validation",
-    date: "2025",
-    category: "Propulsion R&D",
-    excerpt: "Navgal engineering teams complete high-pressure hot-fire and subscale component testing, validating our advanced propulsion roadmap.",
-  },
-  {
-    title: "Expanding Advanced Aerospace Engineering Capabilities",
-    date: "2025",
-    category: "Organizational",
-    excerpt: "Navgal expands laboratory infrastructure and welcomes specialized engineering talent to accelerate orbital systems and resource generation initiatives.",
-  },
-];
+interface NewsProps {
+  posts?: NewsPostItem[];
+}
 
-export default function News() {
+export default function News({ posts = INITIAL_CMS_SEED.news_posts }: NewsProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
 
@@ -61,7 +46,7 @@ export default function News() {
         <div className="news-content">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-8 h-px bg-titanium" />
-            <span className="text-label text-platinum">
+            <span className="text-label text-platinum uppercase">
               News & Updates
             </span>
           </div>
@@ -70,17 +55,17 @@ export default function News() {
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {NEWS_ITEMS.map((item) => (
+            {posts.map((item) => (
               <article
-                key={item.title}
-                className="glass-card p-6 border border-lunar-white/10 hover:border-titanium/40 transition-all duration-300 group flex flex-col justify-between"
+                key={item.id || item.slug}
+                className="glass-card p-6 border border-lunar-white/10 hover:border-[#D6A84F]/40 transition-all duration-300 group flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-mono text-titanium text-[9px] px-2 py-0.5 rounded bg-space-navy border border-lunar-white/10 font-medium">
+                    <span className="text-mono text-[#D6A84F] text-[9px] px-2 py-0.5 rounded bg-space-navy border border-lunar-white/10 font-medium">
                       {item.category}
                     </span>
-                    <span className="text-mono text-moon-gray/50 text-[10px]">{item.date}</span>
+                    <span className="text-mono text-moon-gray/50 text-[10px]">{item.published_date}</span>
                   </div>
                   <h3 className="font-heading font-semibold text-sm text-lunar-white mb-3 group-hover:text-ice-white transition-colors leading-snug">
                     {item.title}

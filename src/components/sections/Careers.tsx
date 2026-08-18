@@ -4,21 +4,16 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { CareerItem } from "@/types/cms";
+import { INITIAL_CMS_SEED } from "@/lib/cms/initialSeed";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const CATEGORIES = [
-  "Aerospace Engineering",
-  "Propulsion Systems",
-  "Avionics & Flight Software",
-  "Embedded Systems",
-  "Guidance, Navigation & Control",
-  "Computational Physics & AI",
-  "Orbital Logistics & R&D",
-  "Strategic Growth & Operations",
-];
+interface CareersProps {
+  jobs?: CareerItem[];
+}
 
-export default function Careers() {
+export default function Careers({ jobs = INITIAL_CMS_SEED.careers }: CareersProps) {
   const sectionRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
 
@@ -51,7 +46,7 @@ export default function Careers() {
         <div className="careers-content text-center">
           <div className="inline-flex items-center gap-3 mb-4">
             <div className="w-8 h-px bg-titanium" />
-            <span className="text-label text-platinum">
+            <span className="text-label text-platinum uppercase">
               Careers
             </span>
             <div className="w-8 h-px bg-titanium" />
@@ -65,19 +60,43 @@ export default function Careers() {
             to push the boundaries of propulsion and access to orbit.
           </p>
 
-          {/* Department tags */}
-          <div className="flex flex-wrap justify-center gap-3 mb-10 max-w-4xl mx-auto">
-            {CATEGORIES.map((cat) => (
-              <span
-                key={cat}
-                className="text-mono text-[11px] px-4 py-2 border border-lunar-white/10 rounded bg-space-navy/50 text-platinum hover:border-titanium/50 hover:text-ice-white transition-all duration-300 cursor-default"
+          {/* Job listings */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto mb-12 text-left">
+            {jobs.map((job) => (
+              <div
+                key={job.id || job.title}
+                className="glass-card p-6 border border-lunar-white/10 hover:border-[#D6A84F]/40 transition-all group"
               >
-                {cat}
-              </span>
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-mono text-[10px] text-[#D6A84F] uppercase font-semibold">
+                    {job.department}
+                  </span>
+                  <span className="text-mono text-[10px] text-moon-gray">
+                    {job.location}
+                  </span>
+                </div>
+                <h3 className="font-heading font-semibold text-base text-lunar-white group-hover:text-ice-white transition-colors">
+                  {job.title}
+                </h3>
+                <p className="text-xs text-moon-gray mt-2 leading-relaxed">
+                  {job.description}
+                </p>
+                <div className="mt-4 pt-3 border-t border-lunar-white/5 flex items-center justify-between">
+                  <span className="text-mono text-[10px] text-platinum/70">
+                    Exp: {job.experience} // {job.type}
+                  </span>
+                  <a
+                    href="#contact"
+                    className="text-mono text-[11px] text-[#D6A84F] hover:underline font-semibold"
+                  >
+                    Apply &rarr;
+                  </a>
+                </div>
+              </div>
             ))}
           </div>
 
-          {/* CTA Box */}
+          {/* General Inquiries Box */}
           <div className="glass-card p-8 max-w-lg mx-auto border border-lunar-white/10">
             <p className="text-sm text-moon-gray mb-6 leading-relaxed">
               Interested in contributing to the NAV program? Reach out with your
