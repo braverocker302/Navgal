@@ -21,7 +21,6 @@ const ALLOWED_TABLES: Record<string, string> = {
   missions: "missions",
   about: "about",
   "nav-programs": "nav_programs",
-  technologies: "technologies",
   research: "research",
   orbital: "orbital_sustainability",
   "mission-control": "mission_control",
@@ -123,7 +122,7 @@ export async function GET(
   }
 
   let query = adminClient.from(tableName).select("*");
-  if (["technologies", "research", "projects", "team_members", "gallery_items", "partners", "careers", "education_programs", "nav_programs"].includes(tableName)) {
+  if (["research", "projects", "team_members", "gallery_items", "partners", "careers", "education_programs", "nav_programs"].includes(tableName)) {
     query = query.order("display_order", { ascending: true });
   } else if (tableName === "news_posts") {
     query = query.order("published_date", { ascending: false });

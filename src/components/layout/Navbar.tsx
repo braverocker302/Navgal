@@ -4,14 +4,13 @@ import { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 
 const NAV_LINKS = [
-  { label: "About", href: "#about" },
-  { label: "Technology", href: "#technology" },
+  { label: "ABOUT", href: "#about" },
   { label: "NAV", href: "#nav-program" },
   { label: "R&D", href: "#research" },
-  { label: "Education", href: "#education" },
-  { label: "Team", href: "#team" },
-  { label: "News", href: "#news" },
-  { label: "Gallery", href: "#gallery" },
+  { label: "EDUCATION", href: "#education" },
+  { label: "TEAM", href: "#team" },
+  { label: "NEWS", href: "#news" },
+  { label: "GALLERY", href: "#gallery" },
 ];
 
 export default function Navbar() {
@@ -41,7 +40,7 @@ export default function Navbar() {
       id="navbar"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         scrolled
-          ? "py-3.5 bg-deep-space/85 backdrop-blur-xl border-b border-lunar-white/10 shadow-lg shadow-black/40"
+          ? "py-3.5 bg-[#05070B]/90 backdrop-blur-xl border-b border-[#F2F5F7]/10 shadow-lg shadow-black/50"
           : "py-6 bg-transparent"
       }`}
     >
@@ -53,7 +52,7 @@ export default function Navbar() {
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
-          className="flex items-center gap-3 group"
+          className="flex items-center gap-3 group cursor-pointer"
         >
           <Image
             src="/assets/branding/Secondary Logo.png"
@@ -63,7 +62,7 @@ export default function Navbar() {
             className={`transition-all duration-500 ${scrolled ? "w-7 h-7" : "w-8 h-8"}`}
           />
           <span
-            className={`font-heading font-semibold tracking-wider text-lunar-white transition-all duration-500 ${
+            className={`font-heading font-bold tracking-widest text-[#F2F5F7] transition-all duration-500 ${
               scrolled ? "text-sm" : "text-base"
             }`}
           >
@@ -78,21 +77,21 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               onClick={(e) => handleNavClick(e, link.href)}
-              className="text-label text-moon-gray hover:text-ice-white transition-colors duration-300 relative group"
+              className="text-label text-[#9AA6B2] hover:text-[#F2F5F7] transition-colors duration-300 relative group tracking-widest"
             >
               {link.label}
-              <span className="absolute -bottom-1 left-0 w-0 h-px bg-titanium transition-all duration-300 group-hover:w-full" />
+              <span className="absolute -bottom-1 left-0 w-0 h-px bg-[#D6A84F] transition-all duration-300 group-hover:w-full" />
             </a>
           ))}
 
           {/* Social Icons */}
-          <div className="flex items-center gap-3 pl-2 border-l border-lunar-white/10">
+          <div className="flex items-center gap-3 pl-2 border-l border-[#F2F5F7]/10">
             {/* LinkedIn */}
             <a
               href="https://www.linkedin.com/company/navgal-aerospace/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-moon-gray hover:text-ice-white transition-colors p-1.5 rounded hover:bg-space-navy"
+              className="text-[#9AA6B2] hover:text-[#D6A84F] transition-colors p-1.5 rounded hover:bg-[#0B1220]"
               aria-label="Navgal LinkedIn"
             >
               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -105,7 +104,7 @@ export default function Navbar() {
               href="https://www.instagram.com/navgal_aero/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-moon-gray hover:text-ice-white transition-colors p-1.5 rounded hover:bg-space-navy"
+              className="text-[#9AA6B2] hover:text-[#D85C32] transition-colors p-1.5 rounded hover:bg-[#0B1220]"
               aria-label="Navgal Instagram"
             >
               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -117,9 +116,9 @@ export default function Navbar() {
           <a
             href="#contact"
             onClick={(e) => handleNavClick(e, "#contact")}
-            className="text-label px-5 py-2 border border-lunar-white/20 text-ice-white rounded-sm hover:bg-space-navy hover:border-titanium transition-all duration-300 font-medium"
+            className="text-label px-5 py-2 border border-[#F2F5F7]/20 text-[#F2F5F7] rounded hover:bg-[#0B1220] hover:border-[#D6A84F] hover:text-[#D6A84F] transition-all duration-300 font-semibold tracking-widest cursor-pointer"
           >
-            Contact
+            CONTACT
           </a>
         </div>
 
@@ -131,17 +130,17 @@ export default function Navbar() {
           aria-expanded={mobileOpen}
         >
           <span
-            className={`w-6 h-px bg-lunar-white transition-all duration-300 ${
+            className={`w-6 h-px bg-[#F2F5F7] transition-all duration-300 ${
               mobileOpen ? "rotate-45 translate-y-[3.5px]" : ""
             }`}
           />
           <span
-            className={`w-6 h-px bg-lunar-white transition-all duration-300 ${
+            className={`w-6 h-px bg-[#F2F5F7] transition-all duration-300 ${
               mobileOpen ? "opacity-0" : ""
             }`}
           />
           <span
-            className={`w-6 h-px bg-lunar-white transition-all duration-300 ${
+            className={`w-6 h-px bg-[#F2F5F7] transition-all duration-300 ${
               mobileOpen ? "-rotate-45 -translate-y-[3.5px]" : ""
             }`}
           />
@@ -150,7 +149,7 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       <div
-        className={`lg:hidden absolute top-full left-0 right-0 bg-deep-space/95 backdrop-blur-2xl border-b border-lunar-white/10 transition-all duration-500 overflow-hidden ${
+        className={`lg:hidden absolute top-full left-0 right-0 bg-[#05070B]/95 backdrop-blur-2xl border-b border-[#F2F5F7]/10 transition-all duration-500 overflow-hidden ${
           mobileOpen ? "max-h-[550px] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
@@ -160,18 +159,18 @@ export default function Navbar() {
               key={link.href}
               href={link.href}
               onClick={(e) => handleNavClick(e, link.href)}
-              className="text-label text-moon-gray hover:text-ice-white transition-colors py-2"
+              className="text-label text-[#9AA6B2] hover:text-[#F2F5F7] transition-colors py-2 tracking-widest"
             >
               {link.label}
             </a>
           ))}
 
-          <div className="flex items-center gap-4 py-2 border-t border-lunar-white/10 mt-2">
+          <div className="flex items-center gap-4 py-2 border-t border-[#F2F5F7]/10 mt-2">
             <a
               href="https://www.linkedin.com/company/navgal-aerospace/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-mono text-xs text-platinum flex items-center gap-2"
+              className="text-mono text-xs text-[#D7E0E8] flex items-center gap-2"
             >
               LinkedIn &rarr;
             </a>
@@ -179,7 +178,7 @@ export default function Navbar() {
               href="https://www.instagram.com/navgal_aero/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-mono text-xs text-platinum flex items-center gap-2"
+              className="text-mono text-xs text-[#D7E0E8] flex items-center gap-2"
             >
               Instagram &rarr;
             </a>
@@ -188,9 +187,9 @@ export default function Navbar() {
           <a
             href="#contact"
             onClick={(e) => handleNavClick(e, "#contact")}
-            className="text-label px-5 py-3 border border-lunar-white/20 text-ice-white rounded-sm text-center hover:bg-space-navy transition-all mt-2"
+            className="text-label px-5 py-3 border border-[#F2F5F7]/20 text-[#F2F5F7] rounded text-center hover:bg-[#0B1220] transition-all mt-2 tracking-widest"
           >
-            Contact
+            CONTACT
           </a>
         </div>
       </div>

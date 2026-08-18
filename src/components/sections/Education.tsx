@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { Rocket, Wrench, Sparkles, BookOpen, Trophy, Briefcase } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -12,37 +13,37 @@ const PROGRAMS = [
     name: "Rocket Workshops",
     description: "Hands-on aerospace engineering and rocket construction workshops for students and researchers.",
     status: "Coming Soon",
-    icon: "🚀",
+    Icon: Rocket,
   },
   {
     name: "DIY Rocket Kits",
     description: "Modular educational rocketry kits engineered to teach propulsion physics and telemetry fundamentals.",
     status: "Planned",
-    icon: "🔧",
+    Icon: Wrench,
   },
   {
     name: "Navgal Space Clubs",
     description: "Institutional space clubs fostering practical aerospace experimentation and deep-tech innovation.",
     status: "Coming Soon",
-    icon: "🌟",
+    Icon: Sparkles,
   },
   {
     name: "Aerospace Courses",
     description: "Rigorous curriculum covering rocket propulsion, trajectory dynamics, and orbital logistics.",
     status: "Planned",
-    icon: "📚",
+    Icon: BookOpen,
   },
   {
     name: "Rocket Competitions",
     description: "Competitive engineering challenges inviting teams to design, simulate, and launch subscale vehicles.",
     status: "Planned",
-    icon: "🏆",
+    Icon: Trophy,
   },
   {
     name: "Aerospace Consulting",
     description: "Technical advising and engineering analysis for academic, institutional, and research ventures.",
     status: "Coming Soon",
-    icon: "💼",
+    Icon: Briefcase,
   },
 ];
 
@@ -102,40 +103,45 @@ export default function Education() {
       <div className="max-w-[1400px] mx-auto px-6">
         <div className="edu-header mb-16">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-8 h-px bg-titanium" />
-            <span className="text-label text-platinum">
+            <div className="w-8 h-px bg-[#B8C1CC]" />
+            <span className="text-label text-[#D7E0E8]">
               Education & Outreach
             </span>
           </div>
-          <h2 className="heading-section max-w-3xl text-lunar-white">
+          <h2 className="heading-section max-w-3xl text-[#F2F5F7]">
             Inspiring the next generation of{" "}
-            <span className="text-ice-white font-semibold">aerospace engineers</span>
+            <span className="text-[#D6A84F] font-semibold">aerospace engineers</span>
           </h2>
-          <p className="text-sm text-moon-gray mt-3 max-w-2xl">
+          <p className="text-sm text-[#9AA6B2] mt-3 max-w-2xl">
             Cultivating space technology talent through hands-on workshops, educational rocketry kits, and institutional partnerships.
           </p>
         </div>
 
         <div className="edu-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {PROGRAMS.map((program) => (
-            <div
-              key={program.name}
-              className="edu-card glass-card p-6 border border-lunar-white/10 hover:border-titanium/40 transition-all duration-300 group"
-            >
-              <div className="flex items-start justify-between mb-4">
-                <span className="text-2xl">{program.icon}</span>
-                <span className="text-mono text-[9px] px-2.5 py-1 rounded bg-space-navy border border-lunar-white/10 text-titanium font-medium tracking-wider">
-                  {program.status.toUpperCase()}
-                </span>
+          {PROGRAMS.map((program) => {
+            const Icon = program.Icon;
+            return (
+              <div
+                key={program.name}
+                className="edu-card glass-card p-6 border border-[#F2F5F7]/10 hover:border-[#D6A84F]/40 transition-all duration-300 group"
+              >
+                <div className="flex items-start justify-between mb-4">
+                  <div className="w-9 h-9 rounded bg-[#0B1220] border border-[#F2F5F7]/10 flex items-center justify-center text-[#D6A84F] group-hover:border-[#D6A84F]/40 transition-colors">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <span className="text-mono text-[9px] px-2.5 py-1 rounded bg-[#0B1220] border border-[#F2F5F7]/10 text-[#B8C1CC] font-medium tracking-wider uppercase">
+                    {program.status}
+                  </span>
+                </div>
+                <h3 className="font-heading font-semibold text-sm text-[#F2F5F7] mb-2 group-hover:text-[#D6A84F] transition-colors">
+                  {program.name}
+                </h3>
+                <p className="text-xs text-[#9AA6B2] leading-relaxed">
+                  {program.description}
+                </p>
               </div>
-              <h3 className="font-heading font-semibold text-sm text-lunar-white mb-2 group-hover:text-ice-white transition-colors">
-                {program.name}
-              </h3>
-              <p className="text-xs text-moon-gray leading-relaxed">
-                {program.description}
-              </p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 

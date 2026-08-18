@@ -106,19 +106,6 @@ export interface NavProgramItem {
   updated_at?: string;
 }
 
-export interface TechnologyItem {
-  id?: string;
-  name: string;
-  short_description: string;
-  detailed_description: string;
-  icon_name: string;
-  image_url?: string;
-  category: string;
-  status: ContentStatus;
-  display_order: number;
-  updated_at?: string;
-}
-
 export interface ResearchItem {
   id?: string;
   research_area: string;
@@ -251,27 +238,17 @@ export interface PartnerItem {
 export interface CareerItem {
   id?: string;
   title: string;
+  slug: string;
   department: string;
   location: string;
   type: string;
   experience: string;
   description: string;
   requirements: string[];
+  responsibilities: string[];
   status: ContentStatus;
   display_order: number;
   updated_at?: string;
-}
-
-export interface MediaItem {
-  id?: string;
-  name: string;
-  file_url: string;
-  file_type: 'image' | 'video' | '3d_model' | 'logo' | 'document';
-  file_size?: number;
-  category: string;
-  alt_text?: string;
-  is_public: boolean;
-  created_at?: string;
 }
 
 export interface ContactSubmission {
@@ -302,7 +279,6 @@ export interface FullCmsDataset {
   missions: MissionVisionContent;
   about: AboutContent;
   nav_programs: NavProgramItem[];
-  technologies: TechnologyItem[];
   research: ResearchItem[];
   orbital_sustainability: OrbitalSustainabilityContent;
   mission_control: MissionControlContent;

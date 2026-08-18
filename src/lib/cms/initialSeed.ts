@@ -14,23 +14,18 @@ export const INITIAL_CMS_SEED: FullCmsDataset = {
       linkedin: "https://www.linkedin.com/company/navgal-aerospace/",
       instagram: "https://www.instagram.com/navgal_aero/",
       youtube: "",
-      twitter: "https://twitter.com/navgalaero",
+      twitter: "",
       github: "https://github.com/braverocker302/Navgal",
     },
     navbar_items: [
-      { label: "Mission", href: "#mission" },
-      { label: "About", href: "#about" },
-      { label: "NAV Program", href: "#nav-program" },
-      { label: "Technology", href: "#technology" },
+      { label: "ABOUT", href: "#about" },
+      { label: "NAV", href: "#nav-program" },
       { label: "R&D", href: "#research" },
-      { label: "Orbital", href: "#orbital" },
-      { label: "Mission Control", href: "#mission-control" },
-      { label: "Team", href: "#team" },
-      { label: "Projects", href: "#projects" },
-      { label: "News", href: "#news" },
-      { label: "Gallery", href: "#gallery" },
-      { label: "Careers", href: "#careers" },
-      { label: "Contact", href: "#contact" },
+      { label: "EDUCATION", href: "#education" },
+      { label: "TEAM", href: "#team" },
+      { label: "NEWS", href: "#news" },
+      { label: "GALLERY", href: "#gallery" },
+      { label: "CONTACT", href: "#contact" },
     ],
     footer_text:
       "Engineering advanced in-space propulsion, dual-fuel architectures, and orbital sustainability platforms for interplanetary missions.",
@@ -93,8 +88,8 @@ export const INITIAL_CMS_SEED: FullCmsDataset = {
     long_term_direction:
       "Progressing from suborbital qualification (NAV-1) to two-stage orbital delivery vehicles and autonomous rendezvous tugs.",
     images: ["/assets/gallery/test-stand.jpg"],
-    cta_text: "Learn About Our Technologies",
-    cta_url: "#technology",
+    cta_text: "Explore NAV Program",
+    cta_url: "#nav-program",
   },
   nav_programs: [
     {
@@ -177,52 +172,6 @@ export const INITIAL_CMS_SEED: FullCmsDataset = {
       is_featured: true,
       status_visibility: "PUBLISHED",
       display_order: 3,
-    },
-  ],
-  technologies: [
-    {
-      name: "Advanced Dual-Fuel Propulsion",
-      short_description:
-        "High-performance propulsion systems combining high specific impulse with rapid throttle responsiveness.",
-      detailed_description:
-        "Proprietary injector geometry and combustion chamber acoustic dampening engineered for maximum Isp across varying atmospheric density layers.",
-      icon_name: "Flame",
-      category: "Propulsion",
-      status: "PUBLISHED",
-      display_order: 1,
-    },
-    {
-      name: "Onboard Resource Generation",
-      short_description:
-        "Integrated power and resource recycling for extended in-space operational longevity.",
-      detailed_description:
-        "Closed-loop pressure regulation and auxiliary power units minimizing parasitic mass for deep space payloads.",
-      icon_name: "Cpu",
-      category: "Orbital Systems",
-      status: "PUBLISHED",
-      display_order: 2,
-    },
-    {
-      name: "Autonomous Flight Avionics",
-      short_description:
-        "Radiation-tolerant real-time compute running Kalman-filtered navigation algorithms.",
-      detailed_description:
-        "Tri-redundant IMU integration and low-latency telemetry bus providing nanosecond-precision guidance during dynamic flight regimes.",
-      icon_name: "Compass",
-      category: "Avionics",
-      status: "PUBLISHED",
-      display_order: 3,
-    },
-    {
-      name: "Guided Recovery & Parachute Systems",
-      short_description:
-        "Steerable descent architecture ensuring safe recovery and hardware reusability.",
-      detailed_description:
-        "High-altitude drogue deployment and reefed main canopy sequence optimized for controlled ocean/terrestrial recovery.",
-      icon_name: "ShieldCheck",
-      category: "Recovery",
-      status: "PUBLISHED",
-      display_order: 4,
     },
   ],
   research: [
@@ -368,6 +317,7 @@ export const INITIAL_CMS_SEED: FullCmsDataset = {
       name: "Maha Vidya Sri L",
       role: "Technical Lead",
       department: "Engineering",
+      photo_url: "/assets/team/Maha Vidya Sri.jpeg",
       display_order: 3,
       status: "PUBLISHED",
     },
@@ -496,6 +446,7 @@ export const INITIAL_CMS_SEED: FullCmsDataset = {
   careers: [
     {
       title: "Propulsion Design Engineer",
+      slug: "propulsion-design-engineer",
       department: "Engineering",
       location: "Tamil Nadu, India",
       type: "Full-Time",
@@ -507,11 +458,17 @@ export const INITIAL_CMS_SEED: FullCmsDataset = {
         "Experience with CAD (SolidWorks/NX) & CFD",
         "Hands-on test stand experience",
       ],
+      responsibilities: [
+        "Design injector manifolds and combustion chambers",
+        "Run steady-state and transient hot-fire simulations",
+        "Coordinate physical hot-fire qualification tests",
+      ],
       status: "PUBLISHED",
       display_order: 1,
     },
     {
       title: "Avionics & Flight Software Engineer",
+      slug: "avionics-flight-software-engineer",
       department: "Engineering",
       location: "Tamil Nadu / Hybrid",
       type: "Full-Time",
@@ -522,6 +479,11 @@ export const INITIAL_CMS_SEED: FullCmsDataset = {
         "Proficiency in C/C++, Embedded Linux/RTOS",
         "Knowledge of IMU, GPS, CAN, SPI, UART protocols",
         "Experience with hardware-in-the-loop simulation",
+      ],
+      responsibilities: [
+        "Implement flight computer control loops",
+        "Develop ground telemetry packet parsing protocols",
+        "Perform environmental bench qualification",
       ],
       status: "PUBLISHED",
       display_order: 2,

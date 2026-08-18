@@ -9,7 +9,6 @@ import Hero from "@/components/sections/Hero";
 import MissionVision from "@/components/sections/MissionVision";
 import About from "@/components/sections/About";
 import NavProgram from "@/components/sections/NavProgram";
-import Technology from "@/components/sections/Technology";
 import Research from "@/components/sections/Research";
 import OrbitalSustainability from "@/components/sections/OrbitalSustainability";
 import MissionControl from "@/components/sections/MissionControl";
@@ -55,7 +54,6 @@ export default function Home() {
           resMissions,
           resAbout,
           resNav,
-          resTech,
           resResearch,
           resOrbital,
           resMC,
@@ -72,7 +70,6 @@ export default function Home() {
           fetch("/api/admin/content/missions").then((r) => r.json()),
           fetch("/api/admin/content/about").then((r) => r.json()),
           fetch("/api/admin/content/nav-programs").then((r) => r.json()),
-          fetch("/api/admin/content/technologies").then((r) => r.json()),
           fetch("/api/admin/content/research").then((r) => r.json()),
           fetch("/api/admin/content/orbital").then((r) => r.json()),
           fetch("/api/admin/content/mission-control").then((r) => r.json()),
@@ -106,10 +103,6 @@ export default function Home() {
             resNav.status === "fulfilled" && Array.isArray(resNav.value?.data)
               ? normalizeNavPrograms(resNav.value.data)
               : prev.nav_programs,
-          technologies:
-            resTech.status === "fulfilled" && Array.isArray(resTech.value?.data) && resTech.value.data.length > 0
-              ? resTech.value.data
-              : prev.technologies,
           research:
             resResearch.status === "fulfilled" && Array.isArray(resResearch.value?.data) && resResearch.value.data.length > 0
               ? resResearch.value.data
@@ -191,7 +184,6 @@ export default function Home() {
           <MissionVision content={cmsData.missions} />
           <About content={cmsData.about} />
           <NavProgram items={cmsData.nav_programs} />
-          <Technology />
           <Research />
           <OrbitalSustainability />
           <MissionControl />

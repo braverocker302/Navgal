@@ -18,7 +18,6 @@ import {
   MissionVisionContent,
   AboutContent,
   NavProgramItem,
-  TechnologyItem,
   ResearchItem,
   OrbitalSustainabilityContent,
   MissionControlContent,
@@ -73,7 +72,7 @@ export async function getHeroContent(): Promise<HeroContent> {
   const { data, error } = await supabase
     .from("hero")
     .select("*")
-    .eq("id", "hero_main")
+    .eq("is_active", true)
     .single();
 
   if (error || !data) {
@@ -141,26 +140,6 @@ export async function getNavPrograms(): Promise<NavProgramItem[]> {
     return INITIAL_CMS_SEED.nav_programs;
   }
   return normalizeNavPrograms(data);
-}
-
-export async function getTechnologies(): Promise<TechnologyItem[]> {
-  const supabase = await createServerSupabaseClient();
-  if (!supabase) {
-    handleUnavailableDatabase("technologies");
-    return INITIAL_CMS_SEED.technologies;
-  }
-
-  const { data, error } = await supabase
-    .from("technologies")
-    .select("*")
-    .eq("status", "PUBLISHED")
-    .order("display_order", { ascending: true });
-
-  if (error || !data || data.length === 0) {
-    handleUnavailableDatabase("technologies");
-    return INITIAL_CMS_SEED.technologies;
-  }
-  return data as TechnologyItem[];
 }
 
 export async function getResearch(): Promise<ResearchItem[]> {
@@ -370,7 +349,6 @@ export async function getFullCmsDataset(): Promise<FullCmsDataset> {
     missions,
     about,
     nav_programs,
-    technologies,
     research,
     orbital_sustainability,
     mission_control,
@@ -387,7 +365,6 @@ export async function getFullCmsDataset(): Promise<FullCmsDataset> {
     getMissionVision(),
     getAboutContent(),
     getNavPrograms(),
-    getTechnologies(),
     getResearch(),
     getOrbitalSustainability(),
     getMissionControl(),
@@ -406,7 +383,6 @@ export async function getFullCmsDataset(): Promise<FullCmsDataset> {
     missions,
     about,
     nav_programs,
-    technologies,
     research,
     orbital_sustainability,
     mission_control,

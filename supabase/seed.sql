@@ -263,7 +263,7 @@ INSERT INTO public.team_members (name, role, department, photo_url, display_orde
 VALUES
 ('Cheyon K Vijayakumar', 'Founder & CEO', 'Leadership', NULL, 1, 'PUBLISHED'),
 ('Aathil Ahamed A', 'Co-Founder', 'Leadership', '/assets/team/Aathil.png', 2, 'PUBLISHED'),
-('Maha Vidya Sri L', 'Technical Lead', 'Engineering', NULL, 3, 'PUBLISHED'),
+('Maha Vidya Sri L', 'Technical Lead', 'Engineering', '/assets/team/Maha Vidya Sri.jpeg', 3, 'PUBLISHED'),
 ('Deepa R', 'Project Lead', 'Engineering', NULL, 4, 'PUBLISHED'),
 ('Anisankar S', 'Technical Team', 'Engineering', NULL, 5, 'PUBLISHED'),
 ('Arisha Singhvi', 'Technical Team', 'Engineering', NULL, 6, 'PUBLISHED'),
