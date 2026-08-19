@@ -1,0 +1,267 @@
+@import "tailwindcss";
+
+@theme {
+  /* === Aerospace Engineering Color Palette === */
+  --color-deep-space: #05070B;
+  --color-space-navy: #0B1220;
+  --color-dark-slate: #111A26;
+  --color-lunar-white: #F2F5F7;
+  --color-ice-white: #D7E0E8;
+  --color-platinum: #D7E0E8;
+  --color-moon-gray: #9AA6B2;
+  --color-aerospace-gold: #D6A84F;
+  --color-gold-highlight: #E6C46A;
+  --color-rocket-orange: #D85C32;
+  --color-titanium: #B8C1CC;
+
+  /* === Aerospace Typography System (DIN / Space Grotesk Style) === */
+  --font-heading: "Space Grotesk", "DIN Alternate", "DIN Next LT Pro", "FF DIN", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", "Fira Code", monospace;
+}
+
+/* === Base Document Styles === */
+html {
+  background-color: var(--color-deep-space);
+  color: var(--color-lunar-white);
+  scroll-behavior: smooth;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-deep-space);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* === Lenis Smooth Scroll === */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* === Selection === */
+::selection {
+  background-color: rgba(214, 168, 79, 0.25);
+  color: var(--color-lunar-white);
+}
+
+/* === Precision Technical Scrollbar === */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-deep-space);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(184, 193, 204, 0.2);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(214, 168, 79, 0.5);
+}
+
+/* === Aerospace Technical Typography Scale === */
+.heading-hero {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 6.5vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+.heading-section {
+  font-family: var(--font-heading);
+  font-size: clamp(1.85rem, 4vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.heading-sub {
+  font-family: var(--font-heading);
+  font-size: clamp(1.2rem, 2.2vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-transform: uppercase;
+}
+
+.text-body-lg {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.35vw, 1.15rem);
+  line-height: 1.7;
+  letter-spacing: -0.005em;
+}
+
+.text-label {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.text-mono {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+}
+
+/* === Aerospace Cards & Panels === */
+.glass-card {
+  background: rgba(11, 18, 32, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(242, 245, 247, 0.08);
+  border-radius: 4px;
+}
+
+/* === Aerospace Status Indicators === */
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-active {
+  background-color: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.4);
+}
+
+.status-development {
+  background-color: var(--color-aerospace-gold);
+  box-shadow: 0 0 8px rgba(214, 168, 79, 0.4);
+}
+
+.status-research {
+  background-color: var(--color-rocket-orange);
+  box-shadow: 0 0 8px rgba(216, 92, 50, 0.4);
+}
+
+/* === Technical Divider === */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(242, 245, 247, 0.12),
+    transparent
+  );
+}
+
+/* === Reduced Motion === */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* === Animations === */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.8s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.5s ease-out forwards;
+}
+
+/* === Technical Progress Bar === */
+.progress-bar {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(242, 245, 247, 0.08);
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--color-aerospace-gold),
+    var(--color-gold-highlight)
+  );
+  transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* === Canvas Overlay === */
+.three-canvas-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.three-canvas-container.interactive {
+  pointer-events: auto;
+}
+
+/* === Content Overlay === */
+.content-overlay {
+  position: relative;
+  z-index: 10;
+}

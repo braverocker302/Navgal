@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin-console-x7k9
+Disallow: /admin
+Disallow: /api
+
+Sitemap: https://navgalaerospace.com/sitemap.xml

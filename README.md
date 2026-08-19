@@ -1,27 +1,127 @@
-# NAVGAL Aerospace & Space Technology — Official Website
+# Navgal Aerospace — Official Web Platform
 
-Official website foundation for **NAVGAL**, engineered for high-cadence orbital systems, rocket architectures, and deep-space sustainability platforms.
+Welcome to the official repository for the **Navgal Aerospace** website. Built with **Next.js (App Router)**, **TypeScript**, **Tailwind CSS**, **GSAP / ScrollTrigger**, **Lenis Smooth Scroll**, and **Three.js / React Three Fiber**.
 
-## Architecture Overview (Step 1 Foundation)
+Live Production URL: [https://navgal-website.vercel.app](https://navgal-website.vercel.app)
 
-* **Design System & Tokens**: `css/tokens.css` (Deep space obsidian `#05070B`, spacecraft charcoal `#0E121A`, restrained telemetry ion cyan `#38BDF8`).
-* **Typography System**: `css/typography.css` (`Space Grotesk` + `Plus Jakarta Sans` + `JetBrains Mono`).
-* **Navigation Architecture**: `js/components/Navbar.js` & `css/navbar.css` (Glassmorphic scroll blur, mobile drawer, 11-section roadmap).
-* **Cinematic Hero**: `js/components/Hero.js` & `css/hero.css` (Full-screen `<video>` slot, dark multi-stop gradient overlay, ambient standby fallback).
-* **Modular Reusable Components**:
-  - `Button.js` (Primary, Secondary Glass, Ghost, Telemetry Link)
-  - `Section.js` & `SectionHeading.js` (Aerospace section wrappers & telemetry kickers)
-  - `TextBlock.js` (Telemetry cards & spec metric counters)
-  - `MediaContainer.js` (Aspect-ratio preserved cinematic frames)
-  - `BackgroundLayer.js` (Layered deep space canvas & atmospheric ambient drift)
-  - `Footer.js` (Global directory & live telemetry timestamp)
-  - `LoadingScreen.js` (Telemetry preloader sequence)
+---
 
-## Dropping in the Hero Video Asset
+## Platform Overview & Sections
 
-To integrate your official **NAVGAL logo / reveal video**:
-1. Copy your video file to:
-   ```
-   assets/videos/navgal-hero.mp4
-   ```
-2. The website will automatically detect and load the video upon page refresh.
+The website is engineered with a **dark aerospace aesthetic** (Deep Space Black `#05070B`, Space Navy `#0B1220`, Aerospace Gold `#D6A84F`, Platinum `#D7E0E8`, and Rocket Orange `#D85C32`), high-performance smooth scrolling, interactive media, and subtle scroll-triggered 3D depth.
+
+### Sections Included:
+
+1. **Cinematic Logo Reveal (`LogoReveal.tsx`)**
+   - Video intro playback with seamless fade transition into the site.
+
+2. **Hero Section (`Hero.tsx`)**
+   - Dynamic typography, live telemetry badges (`NAV-01: LAUNCHING SOON`), and the transparent NAV-1 rocket visual with scroll-driven parallax movement.
+
+3. **Mission & Vision (`MissionVision.tsx`)**
+   - Company principles, long-term exploration goals, and vision for sustainable space access.
+
+4. **About Navgal (`About.tsx`)**
+   - Mission statement, core aerospace values, engineering metrics, and company overview.
+
+5. **NAV Rocket Program (`NavProgram.tsx`)**
+   - Interactive vehicle showcase featuring **NAV-1** (Sounding Rocket), **NAV-2**, and **NAV-3** (Orbital Launch Vehicle) with technical telemetry, stage breakdowns, and performance specs.
+
+6. **Research & Development (`Research.tsx`)**
+   - R&D roadmaps, subscale testing, computational fluid dynamics (CFD), and test firing data.
+
+7. **Orbital Sustainability (`OrbitalSustainability.tsx`)**
+   - Long-term initiatives for space debris tracking, proximity rendezvous dynamics, and controlled deorbiting with scroll-drawing orbital trajectory graphics.
+
+8. **Mission Control (`MissionControl.tsx`)**
+   - Operational readiness and vehicle development metrics.
+
+9. **Education & Outreach (`Education.tsx`)**
+   - Programs designed to inspire, educate, and mentor the next generation of aerospace engineers and scientists.
+
+10. **The Team (`Team.tsx`)**
+    - Grid showcasing leadership, propulsion engineers, avionics specialists, and mission operations team members.
+
+11. **Projects (`Projects.tsx`)**
+    - Active and upcoming mission milestones, prototype testing, and engineering objectives.
+
+12. **News & Press (`News.tsx`)**
+    - Latest milestones, press releases, test firing reports, and media coverage.
+
+13. **Media Gallery (`Gallery.tsx`)**
+    - Responsive filterable multimedia gallery featuring propulsion test footage, sounding rocket launches, and workshop videos with fullscreen modal playback.
+
+14. **Partners & Collaborators (`Partners.tsx`)**
+    - Industry and academic collaboration network.
+
+15. **Careers (`Careers.tsx`)**
+    - Open positions in Propulsion Engineering, Flight Software, Avionics, and Mechanical Design.
+
+16. **Contact & Socials (`Contact.tsx` & `Footer.tsx`)**
+    - Interactive contact inquiry form, direct headquarters info, and official social connectivity:
+      - **LinkedIn:** [linkedin.com/company/navgal-aerospace](https://www.linkedin.com/company/navgal-aerospace/)
+      - **Instagram:** [instagram.com/navgal_aero](https://www.instagram.com/navgal_aero/)
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js (Turbopack, App Router)
+- **Language:** TypeScript
+- **Styling:** Tailwind CSS + Custom CSS Variables
+- **Animations:** GSAP (GreenSock) + ScrollTrigger
+- **Smooth Scrolling:** @studio-freight/lenis (Lenis Smooth Scroll)
+- **3D Graphics & Starfield:** Three.js / React Three Fiber (`SceneProvider.tsx`)
+- **Database & Auth:** Supabase PostgreSQL with RLS and Audit Logging
+- **Hosting / CI/CD:** Vercel Edge Network
+
+---
+
+## Local Development
+
+### Prerequisites
+- Node.js 18.x or later
+- npm / pnpm / yarn
+
+### Installation
+```bash
+# Clone the repository
+git clone https://github.com/braverocker302/Navgal.git
+
+# Navigate to directory
+cd navgal-website
+
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Production Build
+```bash
+# Build optimized production bundle
+npm run build
+
+# Preview production build locally
+npm run start
+```
+
+---
+
+## Deployment
+
+The site is configured for continuous deployment on **Vercel**:
+
+```bash
+# Deploy to production
+npx vercel --prod
+```
+
+---
+
+## Admin Console
+
+The platform includes a dedicated **Mission Admin Console** (`/admin-console-x7k9`) secured by Supabase Auth and Row Level Security for managing all public website content, telemetry parameters, media uploads, and inquiry transmissions.
